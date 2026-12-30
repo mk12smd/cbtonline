@@ -1,0 +1,768 @@
+index.html
+100%
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBT SMK Negeri 12 Samarinda</title>
+<style>
+:root{--navy:#102747;--blue:#2563eb;--sky:#eaf2ff;--ink:#17243a;--muted:#64748b;--line:#dce4ef;--bg:#f4f7fb;--green:#16845b;--red:#c43d4d;--amber:#d97706}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:650;transition:.15s}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--blue);color:#fff}
+.secondary{background:#e9eff8;color:var(--navy)}
+.danger{background:#fff0f1;color:var(--red);border:1px solid #ffd1d5}
+.amber-btn{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.top{background:var(--navy);color:#fff;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:12px}
+.crest{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900;letter-spacing:-1px}
+.brand strong{display:block;font-size:15px}
+.brand small{color:#c8d6ea}
+.top small{color:#d4e0f0}
+.wrap{max-width:1100px;margin:34px auto;padding:0 18px}
+.login-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+.hero{background:linear-gradient(145deg,#102747,#1d4b83);color:#fff;border-radius:22px;padding:36px;min-height:430px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff25;border-radius:50%;right:-80px;bottom:-90px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
+.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#a9c8f4;font-weight:800}
+.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:14px 0}
+.hero p{color:#d8e5f6;line-height:1.65;max-width:470px}
+.hero-foot{display:flex;gap:10px;flex-wrap:wrap}
+.pill{border:1px solid #ffffff35;padding:8px 11px;border-radius:30px;font-size:12px;color:#e4efff}
+.panel,.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #1a355508}
+.login{padding:30px}
+.login h2{margin:0 0 7px}
+.muted{color:var(--muted)}
+.field{margin:18px 0}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.field input{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:13px;outline:none}
+.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}
+.login .primary{width:100%;margin-top:8px}
+.hint{font-size:12px;line-height:1.5;color:var(--muted);margin-top:16px}
+.hidden{display:none!important}
+.dash-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.dash-head h1{margin:0 0 5px;font-size:27px}
+.head-actions{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.stat{padding:18px}
+.stat strong{font-size:25px;display:block;margin:6px 0}
+.stat span{font-size:12px;color:var(--muted)}
+.exam-card{padding:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.exam-card h3{margin:0 0 7px}
+.tag{display:inline-block;border-radius:20px;background:#e9f7f0;color:var(--green);padding:5px 9px;font-size:11px;font-weight:800}
+.tag.warn-tag{background:#fef3c7;color:#92400e}
+.tag.done-tag{background:#e2e8f0;color:#334155}
+.token-box{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.token-box input{border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;width:160px;text-transform:uppercase}
+.exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px}
+.question{padding:24px}
+.qtop{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
+.qtext{font-size:18px;line-height:1.6;font-weight:650;margin:20px 0;white-space:pre-line}
+.qimg{max-width:100%;max-height:280px;border-radius:12px;border:1px solid var(--line);margin-bottom:18px;display:block}
+.option{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;cursor:pointer}
+.option:hover{border-color:#8fb2f3;background:#f8fbff}
+.option input{margin-top:4px;accent-color:var(--blue)}
+.side{padding:18px}
+.timer{font-size:28px;font-weight:850;color:var(--navy);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--red)}
+.progress{height:7px;background:#e8edf5;border-radius:8px;overflow:hidden;margin:10px 0 20px}
+.progress i{display:block;height:100%;background:var(--blue);width:0;transition:width .25s}
+.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.numbers button{padding:9px 0;background:#edf1f7;color:#526176}
+.numbers button.answered{background:#d9f2e6;color:#126344}
+.numbers button.doubt{background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+.numbers button.current{background:var(--navy);color:#fff;border:0}
+.side small{color:var(--muted)}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.warn{padding:12px;border-radius:11px;background:#fff8e8;border:1px solid #f4dfaa;color:#80530b;font-size:12px;line-height:1.5;margin-top:16px}
+.admin-card{padding:20px}
+.admin-card h3{margin-top:0}
+.table-wrap{overflow-x:auto}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th,.table td{text-align:left;padding:11px;border-bottom:1px solid var(--line);white-space:nowrap}
+.table td.wrap-col{white-space:normal;min-width:160px}
+.table th{color:var(--muted);font-size:11px;text-transform:uppercase}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#14243a;color:#fff;padding:12px 17px;border-radius:12px;box-shadow:0 8px 30px #0003;z-index:9;max-width:90%;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:760px){
+ .login-grid,.exam-layout{grid-template-columns:1fr}
+ .hero{min-height:300px;padding:25px}
+ .stats{grid-template-columns:1fr}
+ .exam-card,.dash-head{align-items:flex-start;flex-direction:column}
+ .top{padding:12px 15px}
+ .top>small{display:none}
+ .login{padding:23px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand">
+  <div class="crest">12</div>
+  <div><strong>CBT SMK NEGERI 12 SAMARINDA</strong><small>Computer Based Test • Portal Ujian</small></div>
+ </div>
+ <small id="modeBadge">Mode Lokal / Demo</small>
+</header>
+
+<main id="loginPage" class="wrap">
+ <div class="login-grid">
+  <section class="hero">
+   <div>
+    <div class="eyebrow">Portal ujian digital</div>
+    <h1>Ujian lebih tertib,<br>belajar lebih baik.</h1>
+    <p>Selamat datang di sistem Computer Based Test SMK Negeri 12 Samarinda. Silakan masuk menggunakan akun ujian yang diberikan sekolah.</p>
+   </div>
+   <div class="hero-foot">
+    <span class="pill">✓ Akses terpusat</span>
+    <span class="pill">✓ Auto-save jawaban</span>
+    <span class="pill">✓ Terhubung Google Sheets</span>
+   </div>
+  </section>
+  <section class="panel login">
+   <h2>Masuk ke CBT</h2>
+   <p class="muted">Masukkan akun peserta atau administrator.</p>
+   <form onsubmit="event.preventDefault(); login();">
+    <div class="field">
+     <label for="username">Username / NIS</label>
+     <input id="username" autocomplete="username" placeholder="Masukkan NIS atau admin" required>
+    </div>
+    <div class="field">
+     <label for="password">Password</label>
+     <input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+    </div>
+    <button type="submit" class="primary" id="btnLogin">Masuk</button>
+   </form>
+   <p class="hint">Jika variabel <code>API_URL</code> belum diisi, aplikasi berjalan dalam mode demo lokal (ketik <b>admin</b> untuk melihat dashboard admin).</p>
+  </section>
+ </div>
+</main>
+
+<main id="studentPage" class="wrap hidden">
+ <div class="dash-head">
+  <div><h1>Dashboard Peserta</h1><div class="muted" id="studentName">Selamat datang</div></div>
+  <button class="secondary" onclick="logout()">Keluar</button>
+ </div>
+ <div class="stats">
+  <div class="card stat"><span>STATUS PESERTA</span><strong id="studentStatus">Terdaftar</strong><span id="studentClass">Kelas: -</span></div>
+  <div class="card stat"><span>UJIAN TERSEDIA</span><strong id="examCount">1</strong><span>Paket ujian aktif</span></div>
+  <div class="card stat"><span>DURASI</span><strong id="examDurationStat">90 menit</strong><span>Batas waktu pengerjaan</span></div>
+ </div>
+ <section class="card exam-card">
+  <div>
+   <span class="tag" id="examBadgeCard">UJIAN AKTIF</span>
+   <h3 id="examTitleCard">Informatika</h3>
+   <div class="muted" id="examMetaCard">Pilihan ganda • 5 soal • Durasi 90 menit • Token Demo: SMK12A</div>
+  </div>
+  <div class="token-box">
+   <input id="tokenInput" placeholder="Token Ujian" autocomplete="off">
+   <button class="primary" id="btnStartExam" onclick="startExam()">Mulai ujian</button>
+  </div>
+ </section>
+</main>
+
+<main id="examPage" class="wrap hidden">
+ <div class="dash-head">
+  <div><h1 id="examHeaderTitle">Ujian Informatika</h1><div class="muted" id="examStudent"></div></div>
+  <button class="danger" id="btnFinishTop" onclick="confirmSubmit()">Akhiri ujian</button>
+ </div>
+ <div class="exam-layout">
+  <section class="card question">
+   <div class="qtop"><strong id="qCounter">Soal 1 dari 5</strong><span class="tag" id="qStatus">Belum dijawab</span></div>
+   <div class="qtext" id="questionText"></div>
+   <img id="questionImg" class="qimg hidden" alt="Gambar soal">
+   <div id="options"></div>
+   <div class="actions">
+    <button class="secondary" id="btnPrev" onclick="move(-1)">Sebelumnya</button>
+    <button class="amber-btn" id="btnDoubt" onclick="toggleDoubt()">Tandai Ragu-ragu</button>
+    <button class="primary" id="btnNext" onclick="nextOrSubmit()">Berikutnya</button>
+   </div>
+  </section>
+  <aside class="card side">
+   <small>SISA WAKTU</small>
+   <div class="timer" id="timer">90:00</div>
+   <div class="progress"><i id="progressBar"></i></div>
+   <strong>Navigasi soal</strong>
+   <p><small>Hijau: dijawab • Kuning: ragu • Biru: aktif</small></p>
+   <div class="numbers" id="numbers"></div>
+   <div class="warn"><strong>Pengingat anti-curang (<span id="vioCount">0</span>/3)</strong><br>Pindah tab, keluar layar penuh, atau klik kanan akan tercatat otomatis ke server.</div>
+  </aside>
+ </div>
+</main>
+
+<main id="adminPage" class="wrap hidden">
+ <div class="dash-head">
+  <div><h1>Dashboard Administrator</h1><div class="muted">Rekapitulasi CBT SMK Negeri 12 Samarinda</div></div>
+  <div class="head-actions">
+   <button class="primary" id="btnRefreshAdmin" onclick="refreshAdmin()">Muat Ulang Data</button>
+   <button class="secondary" onclick="logout()">Keluar</button>
+  </div>
+ </div>
+ <div class="stats">
+  <div class="card stat"><span>TOTAL HASIL MASUK</span><strong id="admTotalHasil">0</strong><span>Data tersimpan</span></div>
+  <div class="card stat"><span>BANK SOAL AKTIF</span><strong id="admTotalSoal">5</strong><span>Sumber: Google Sheets</span></div>
+  <div class="card stat"><span>TOTAL PELANGGARAN</span><strong id="admTotalVio">0</strong><span>Catatan aktivitas</span></div>
+ </div>
+ <section class="card admin-card" style="margin-bottom:18px">
+  <h3>Rekap Hasil Ujian Terbaru</h3>
+  <div class="table-wrap">
+   <table class="table">
+    <thead><tr><th>Waktu</th><th>ID Ujian</th><th>NIS</th><th>Nama</th><th>Kelas</th><th>Skor</th><th>Pelanggaran</th><th>Status</th></tr></thead>
+    <tbody id="adminResultsBody"><tr><td colspan="8" class="muted">Belum ada data hasil ujian.</td></tr></tbody>
+   </table>
+  </div>
+ </section>
+ <section class="card admin-card">
+  <h3>Log Pelanggaran Terbaru</h3>
+  <div class="table-wrap">
+   <table class="table">
+    <thead><tr><th>Waktu</th><th>ID Ujian</th><th>NIS</th><th>Nama</th><th>Jenis Pelanggaran</th><th>Ke-</th></tr></thead>
+    <tbody id="adminLogsBody"><tr><td colspan="6" class="muted">Belum ada catatan pelanggaran.</td></tr></tbody>
+   </table>
+  </div>
+ </section>
+</main>
+
+<footer>© SMK Negeri 12 Samarinda • CBT Online</footer>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+// === KONFIGURASI BACKEND GOOGLE APPS SCRIPT ===
+// Tempel URL Web App Google Apps Script di bawah ini. Kosongkan "" untuk mode demo lokal.
+const API_URL = "https://script.google.com/macros/s/AKfycbwhGWhpbk75yMmELbseGWmoGz1QRqgay1QjwhPsKtLO/dev";
+
+// === DATA CONTOH (FALLBACK MODE DEMO) ===
+const DEMO_EXAM = { id_ujian: "UJN-INF-01", nama_mapel: "Informatika", durasi_menit: 90, token: "SMK12A" };
+const DEMO_QUESTIONS = [
+ {id_soal:"SOAL-001", pertanyaan:"Apa kepanjangan dari CPU pada komputer?", gambar_url:"", opsi:["Central Processing Unit","Computer Personal Utility","Control Program User","Central Program Unit","Core Processing Unit"], kunci:"A", bobot:1},
+ {id_soal:"SOAL-002", pertanyaan:"Perangkat yang berfungsi memasukkan data ke komputer adalah ...", gambar_url:"", opsi:["Monitor","Keyboard","Speaker","Proyektor","Printer"], kunci:"B", bobot:1},
+ {id_soal:"SOAL-003", pertanyaan:"Manakah yang termasuk perangkat lunak sistem operasi?", gambar_url:"", opsi:["Microsoft Word","Google Chrome","Linux","Adobe Photoshop","CorelDraw"], kunci:"C", bobot:1},
+ {id_soal:"SOAL-004", pertanyaan:"Kegiatan menguraikan masalah besar menjadi bagian-bagian kecil disebut ...", gambar_url:"", opsi:["Abstraksi","Dekomposisi","Enkripsi","Simulasi","Algoritma"], kunci:"B", bobot:1},
+ {id_soal:"SOAL-005", pertanyaan:"Jaringan komputer yang mencakup area geografis luas disebut ...", gambar_url:"", opsi:["LAN","PAN","WAN","MAN","USB"], kunci:"C", bobot:1}
+];
+
+let activeExam = { ...DEMO_EXAM };
+let questions = DEMO_QUESTIONS.map(q => ({ ...q }));
+
+let currentUser = null;
+let adminCreds = null;
+let totalSoalServer = 0;
+
+let current = 0;
+let answers = {};
+let doubts = {};
+let seconds = 90 * 60;
+let tick = null;
+let violations = 0;
+let lastFlagTime = 0;
+let examActive = false;
+let isSubmitting = false;
+let autoSubmitTriggered = false;
+
+let localResults = safeJsonParse(localStorage.getItem("cbt_demo_results"), []);
+let localLogs = safeJsonParse(localStorage.getItem("cbt_demo_logs"), []);
+
+if (API_URL.trim()) {
+ document.getElementById("modeBadge").textContent = "Terhubung Google Sheets";
+}
+
+function safeJsonParse(str, fallback){
+ try { return str ? JSON.parse(str) : fallback; } catch { return fallback; }
+}
+
+function esc(s){
+ return String(s ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function show(id){
+ ["loginPage","studentPage","examPage","adminPage"].forEach(x => {
+  document.getElementById(x).classList.toggle("hidden", x !== id);
+ });
+}
+
+function toast(msg){
+ const t = document.getElementById("toast");
+ t.textContent = msg;
+ t.classList.remove("hidden");
+ clearTimeout(t._timer);
+ t._timer = setTimeout(() => t.classList.add("hidden"), 3800);
+}
+
+async function postApi(payload, maxRetry = 3){
+ const url = API_URL.trim();
+ for (let i = 0; i < maxRetry; i++) {
+  try {
+   const res = await fetch(url, {
+    method: "POST",
+    body: JSON.stringify(payload)
+   }).then(r => r.json());
+   if (res.retry && i < maxRetry - 1) {
+    await new Promise(r => setTimeout(r, 800 + Math.random() * 1200));
+    continue;
+   }
+   return res;
+  } catch (err) {
+   if (i === maxRetry - 1) throw err;
+   await new Promise(r => setTimeout(r, 800 + Math.random() * 1200));
+  }
+ }
+}
+
+// === LOGIN ===
+async function login(){
+ const u = document.getElementById("username").value.trim();
+ const p = document.getElementById("password").value;
+ if (!u || !p) return toast("Isi username dan password terlebih dahulu.");
+
+ if (API_URL.trim()) {
+  const btn = document.getElementById("btnLogin");
+  const prevText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Memeriksa...";
+  try {
+   const res = await postApi({ action: "login", username: u, password: p }, 2);
+   if (!res.ok) return toast(res.message || "Username atau password salah.");
+   currentUser = res.user;
+   if (res.user.role === "admin") {
+    adminCreds = { username: u, password: p };
+    localResults = res.results || [];
+    localLogs = res.logs || [];
+    totalSoalServer = res.total_soal || 0;
+   } else {
+    if (res.exam) activeExam = res.exam;
+    if (res.questions) questions = res.questions;
+   }
+  } catch (err) {
+   return toast("Gagal terhubung ke server Google Sheets.");
+  } finally {
+   btn.disabled = false;
+   btn.textContent = prevText;
+  }
+ } else {
+  const isAdmin = u.toLowerCase() === "admin";
+  currentUser = {
+   username: u,
+   nama_lengkap: isAdmin ? "Administrator" : "Peserta " + u,
+   kelas: isAdmin ? "-" : "XII TKJ 1",
+   role: isAdmin ? "admin" : "siswa"
+  };
+  if (isAdmin) {
+   localResults = safeJsonParse(localStorage.getItem("cbt_demo_results"), []);
+   localLogs = safeJsonParse(localStorage.getItem("cbt_demo_logs"), []);
+  } else {
+   activeExam = { ...DEMO_EXAM };
+   questions = DEMO_QUESTIONS.map(q => ({ ...q }));
+  }
+ }
+
+ if (currentUser.role === "admin") {
+  renderAdmin();
+  show("adminPage");
+ } else {
+  document.getElementById("studentName").textContent = `${currentUser.nama_lengkap} (${currentUser.username})`;
+  document.getElementById("studentStatus").textContent = "Terdaftar";
+  document.getElementById("studentClass").textContent = "Kelas: " + currentUser.kelas;
+  document.getElementById("examTitleCard").textContent = activeExam.nama_mapel;
+  document.getElementById("examDurationStat").textContent = activeExam.durasi_menit + " menit";
+  document.getElementById("examBadgeCard").textContent = "UJIAN AKTIF";
+  document.getElementById("examBadgeCard").className = "tag";
+  document.getElementById("examMetaCard").textContent =
+   `Pilihan ganda • ${questions.length} soal • Durasi ${activeExam.durasi_menit} menit` +
+   (API_URL.trim() ? "" : ` • Token Demo: ${activeExam.token}`);
+
+  const tokenEl = document.getElementById("tokenInput");
+  tokenEl.value = "";
+  tokenEl.classList.toggle("hidden", !activeExam.token);
+
+  const btnStart = document.getElementById("btnStartExam");
+  btnStart.disabled = false;
+  btnStart.textContent = "Mulai ujian";
+
+  show("studentPage");
+ }
+}
+
+function logout(){
+ stopTimer();
+ examActive = false;
+ isSubmitting = false;
+ autoSubmitTriggered = false;
+ currentUser = null;
+ adminCreds = null;
+ document.getElementById("password").value = "";
+ document.getElementById("tokenInput").value = "";
+ if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+ show("loginPage");
+}
+
+// === AUTO-SAVE STATE ===
+function storageKey(){
+ return `cbt_state_${currentUser?.username}_${activeExam.id_ujian}`;
+}
+
+function saveProgress(){
+ if (!examActive || !currentUser) return;
+ try {
+  localStorage.setItem(storageKey(), JSON.stringify({
+   current, answers, doubts, seconds, violations
+  }));
+ } catch {}
+}
+
+function loadProgress(){
+ const saved = safeJsonParse(localStorage.getItem(storageKey()), null);
+ if (!saved) return false;
+ current = Math.max(0, Math.min(Number(saved.current) || 0, Math.max(0, questions.length - 1)));
+ answers = (saved.answers && typeof saved.answers === "object") ? saved.answers : {};
+ doubts = (saved.doubts && typeof saved.doubts === "object") ? saved.doubts : {};
+ seconds = (typeof saved.seconds === "number" && saved.seconds > 0)
+  ? saved.seconds
+  : activeExam.durasi_menit * 60;
+ violations = Number(saved.violations) || 0;
+ return true;
+}
+
+// === MULAI UJIAN ===
+function startExam(){
+ if (!questions.length) return toast("Bank soal kosong.");
+
+ const inputToken = document.getElementById("tokenInput").value.trim().toUpperCase();
+ if (activeExam.token && inputToken !== String(activeExam.token).trim().toUpperCase()) {
+  return toast("Token ujian salah atau belum diisi.");
+ }
+ if (!confirm("Mulai ujian sekarang? Waktu akan langsung berjalan.")) return;
+
+ const resumed = loadProgress();
+ if (!resumed) {
+  current = 0;
+  answers = {};
+  doubts = {};
+  seconds = activeExam.durasi_menit * 60;
+  violations = 0;
+ }
+ examActive = true;
+ isSubmitting = false;
+ autoSubmitTriggered = false;
+
+ document.getElementById("examHeaderTitle").textContent = "Ujian " + activeExam.nama_mapel;
+ document.getElementById("examStudent").textContent = `${currentUser.nama_lengkap} • ${currentUser.kelas}`;
+ document.getElementById("vioCount").textContent = violations;
+
+ show("examPage");
+ render();
+ startTimer();
+ requestFullscreen();
+ toast(resumed ? "Melanjutkan progres ujian tersimpan." : "Ujian dimulai. Selamat mengerjakan!");
+}
+
+function requestFullscreen(){
+ const el = document.documentElement;
+ if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+}
+
+// === RENDER SOAL ===
+function render(){
+ const q = questions[current];
+ const letters = ["A","B","C","D","E"];
+ const ans = answers[q.id_soal];
+ const isDoubt = !!doubts[q.id_soal];
+
+ document.getElementById("qCounter").textContent = `Soal ${current + 1} dari ${questions.length}`;
+ document.getElementById("questionText").textContent = q.pertanyaan;
+
+ const imgEl = document.getElementById("questionImg");
+ if (q.gambar_url) {
+  imgEl.src = q.gambar_url;
+  imgEl.classList.remove("hidden");
+  imgEl.onerror = () => imgEl.classList.add("hidden");
+ } else {
+  imgEl.removeAttribute("src");
+  imgEl.classList.add("hidden");
+ }
+
+ const st = document.getElementById("qStatus");
+ if (isDoubt) { st.textContent = "Ragu-ragu"; st.className = "tag warn-tag"; }
+ else if (ans) { st.textContent = "Sudah dijawab"; st.className = "tag"; }
+ else { st.textContent = "Belum dijawab"; st.className = "tag"; }
+
+ document.getElementById("options").innerHTML = q.opsi
+  .map((v, i) => ({ v: String(v ?? "").trim(), L: letters[i] }))
+  .filter(item => item.v !== "")
+  .map(item => `
+   <label class="option">
+    <input type="radio" name="answer" value="${item.L}" ${ans === item.L ? "checked" : ""} onchange="choose('${item.L}')">
+    <span><b>${item.L}.</b> ${esc(item.v)}</span>
+   </label>
+  `).join("");
+
+ document.getElementById("numbers").innerHTML = questions.map((item, i) => {
+  let cls = "";
+  if (i === current) cls = "current";
+  else if (doubts[item.id_soal]) cls = "doubt";
+  else if (answers[item.id_soal]) cls = "answered";
+  return `<button class="${cls}" onclick="go(${i})">${i + 1}</button>`;
+ }).join("");
+
+ const answeredCount = questions.filter(item => !!answers[item.id_soal]).length;
+ document.getElementById("progressBar").style.width =
+  (questions.length ? (answeredCount / questions.length * 100) : 0) + "%";
+
+ document.getElementById("btnPrev").disabled = current === 0;
+ document.getElementById("btnNext").textContent =
+  current === questions.length - 1 ? "Kumpulkan Ujian" : "Berikutnya";
+ document.getElementById("btnDoubt").textContent =
+  isDoubt ? "Hapus Tanda Ragu" : "Tandai Ragu-ragu";
+
+ saveProgress();
+}
+
+function choose(letter){ answers[questions[current].id_soal] = letter; render(); }
+function toggleDoubt(){ const id = questions[current].id_soal; doubts[id] = !doubts[id]; render(); }
+function go(i){ current = i; render(); }
+function move(d){ current = Math.max(0, Math.min(questions.length - 1, current + d)); render(); }
+function nextOrSubmit(){ current === questions.length - 1 ? confirmSubmit() : move(1); }
+
+// === TIMER ===
+function updateTimerDisplay(){
+ const safeSec = Math.max(0, seconds);
+ const m = Math.floor(safeSec / 60);
+ const s = safeSec % 60;
+ const el = document.getElementById("timer");
+ el.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+ el.classList.toggle("low", safeSec <= 300);
+}
+
+function startTimer(){
+ stopTimer();
+ updateTimerDisplay();
+ tick = setInterval(() => {
+  seconds--;
+  updateTimerDisplay();
+  if (seconds % 5 === 0) saveProgress();
+  if (seconds <= 0) {
+   stopTimer();
+   submitExam("Auto-Waktu");
+  }
+ }, 1000);
+}
+
+function stopTimer(){
+ if (tick) clearInterval(tick);
+ tick = null;
+}
+
+// === PENGUMPULAN ===
+function confirmSubmit(){
+ if (isSubmitting) return;
+ const answeredCount = questions.filter(item => !!answers[item.id_soal]).length;
+ const belum = questions.length - answeredCount;
+ const msg = belum > 0
+  ? `Masih ada ${belum} soal belum dijawab. Tetap kumpulkan ujian?`
+  : "Kumpulkan ujian sekarang?";
+ if (confirm(msg)) submitExam("Selesai");
+}
+
+function markExamCompleted(){
+ const badge = document.getElementById("examBadgeCard");
+ badge.textContent = "SUDAH DIKUMPULKAN";
+ badge.className = "tag done-tag";
+ document.getElementById("studentStatus").textContent = "Selesai";
+ document.getElementById("tokenInput").classList.add("hidden");
+ const btnStart = document.getElementById("btnStartExam");
+ btnStart.disabled = true;
+ btnStart.textContent = "Sudah Dikumpulkan";
+}
+
+async function submitExam(statusKumpul){
+ if (isSubmitting) return;
+ isSubmitting = true;
+ stopTimer();
+
+ const btnTop = document.getElementById("btnFinishTop");
+ btnTop.disabled = true;
+
+ const payload = {
+  action: "submit_exam",
+  id_ujian: activeExam.id_ujian,
+  username: currentUser.username,
+  nama_lengkap: currentUser.nama_lengkap,
+  kelas: currentUser.kelas,
+  total_pelanggaran: violations,
+  status_kumpul: statusKumpul,
+  detail_jawaban: JSON.stringify(answers)
+ };
+
+ let hasil = null;
+ if (API_URL.trim()) {
+  toast("Mengirim jawaban ke server...");
+  try {
+   const res = await postApi(payload, 3);
+   if (!res.ok) {
+    if (res.duplicate) {
+     examActive = false;
+     localStorage.removeItem(storageKey());
+     markExamCompleted();
+     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+     alert(res.message);
+     show("studentPage");
+     return;
+    }
+    toast(res.message || "Gagal mengirim. Periksa koneksi lalu klik Akhiri ujian lagi.");
+    if (seconds > 0) startTimer();
+    return;
+   }
+   hasil = res;
+  } catch {
+   toast("Koneksi terputus! Jawaban masih tersimpan di browser, silakan coba kumpulkan lagi.");
+   if (seconds > 0) startTimer();
+   return;
+  } finally {
+   isSubmitting = false;
+   btnTop.disabled = false;
+  }
+ } else {
+  let benar = 0, totalBobot = 0, skorBobot = 0;
+  questions.forEach(q => {
+   const b = Number(q.bobot) || 1;
+   totalBobot += b;
+   if (answers[q.id_soal] === q.kunci) { benar++; skorBobot += b; }
+  });
+  hasil = {
+   benar,
+   total_soal: questions.length,
+   skor: totalBobot ? Math.round((skorBobot / totalBobot) * 100) : 0,
+   status_kumpul: statusKumpul
+  };
+  localResults.unshift({
+   timestamp: new Date().toLocaleString("id-ID"),
+   id_ujian: activeExam.id_ujian,
+   username: currentUser.username,
+   nama_lengkap: currentUser.nama_lengkap,
+   kelas: currentUser.kelas,
+   skor: hasil.skor,
+   total_pelanggaran: violations,
+   status_kumpul: statusKumpul
+  });
+  localStorage.setItem("cbt_demo_results", JSON.stringify(localResults));
+  isSubmitting = false;
+  btnTop.disabled = false;
+ }
+
+ examActive = false;
+ localStorage.removeItem(storageKey());
+ markExamCompleted();
+ if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+ alert(`Ujian selesai (${hasil.status_kumpul}).\nBenar: ${hasil.benar}/${hasil.total_soal}\nSkor: ${hasil.skor}/100`);
+ show("studentPage");
+}
+
+// === ANTI-CURANG (DEBOUNCE 2 DETIK) ===
+function flag(reason){
+ if (!examActive || isSubmitting) return;
+ const now = Date.now();
+ if (now - lastFlagTime < 2000) return;
+ lastFlagTime = now;
+
+ violations++;
+ document.getElementById("vioCount").textContent = violations;
+ saveProgress();
+
+ const logData = {
+  action: "log_violation",
+  id_ujian: activeExam.id_ujian,
+  username: currentUser.username,
+  nama_lengkap: currentUser.nama_lengkap,
+  jenis_pelanggaran: reason,
+  pelanggaran_ke: violations
+ };
+ if (API_URL.trim()) {
+  postApi(logData, 2).catch(() => {});
+ } else {
+  localLogs.unshift({
+   timestamp: new Date().toLocaleString("id-ID"),
+   id_ujian: activeExam.id_ujian,
+   username: currentUser.username,
+   nama_lengkap: currentUser.nama_lengkap,
+   jenis_pelanggaran: reason,
+   pelanggaran_ke: violations
+  });
+  localStorage.setItem("cbt_demo_logs", JSON.stringify(localLogs));
+ }
+
+ toast(`Peringatan aktivitas (${violations}/3): ${reason}`);
+ if (violations >= 3 && !autoSubmitTriggered) {
+  autoSubmitTriggered = true;
+  toast("Batas pelanggaran tercapai. Ujian dikumpulkan otomatis.");
+  setTimeout(() => submitExam("Auto-Pelanggaran"), 900);
+ }
+}
+
+document.addEventListener("visibilitychange", () => { if (examActive && document.hidden) flag("Berpindah tab atau aplikasi"); });
+window.addEventListener("blur", () => { if (examActive) flag("Jendela kehilangan fokus"); });
+document.addEventListener("fullscreenchange", () => { if (examActive && !document.fullscreenElement) flag("Keluar dari layar penuh"); });
+document.addEventListener("contextmenu", e => { if (examActive) e.preventDefault(); });
+document.addEventListener("copy", e => { if (examActive) e.preventDefault(); });
+document.addEventListener("paste", e => { if (examActive) e.preventDefault(); });
+window.addEventListener("beforeunload", e => { if (examActive) { e.preventDefault(); e.returnValue = ""; } });
+
+// === RENDER ADMIN ===
+function renderAdmin(){
+ document.getElementById("admTotalHasil").textContent = localResults.length;
+ document.getElementById("admTotalSoal").textContent = API_URL.trim() ? totalSoalServer : questions.length;
+ document.getElementById("admTotalVio").textContent = localLogs.length;
+
+ document.getElementById("adminResultsBody").innerHTML = localResults.length
+  ? localResults.map(r => `<tr>
+      <td>${esc(r.timestamp)}</td>
+      <td>${esc(r.id_ujian || "-")}</td>
+      <td>${esc(r.username)}</td>
+      <td>${esc(r.nama_lengkap)}</td>
+      <td>${esc(r.kelas)}</td>
+      <td><b>${esc(r.skor)}</b></td>
+      <td>${esc(r.total_pelanggaran)}</td>
+      <td>${esc(r.status_kumpul)}</td>
+     </tr>`).join("")
+  : `<tr><td colspan="8" class="muted">Belum ada data hasil ujian.</td></tr>`;
+
+ document.getElementById("adminLogsBody").innerHTML = localLogs.length
+  ? localLogs.map(l => `<tr>
+      <td>${esc(l.timestamp)}</td>
+      <td>${esc(l.id_ujian || "-")}</td>
+      <td>${esc(l.username)}</td>
+      <td>${esc(l.nama_lengkap)}</td>
+      <td class="wrap-col">${esc(l.jenis_pelanggaran)}</td>
+      <td>${esc(l.pelanggaran_ke)}</td>
+     </tr>`).join("")
+  : `<tr><td colspan="6" class="muted">Belum ada catatan pelanggaran.</td></tr>`;
+}
+
+async function refreshAdmin(){
+ if (!API_URL.trim() || !adminCreds) {
+  localResults = safeJsonParse(localStorage.getItem("cbt_demo_results"), []);
+  localLogs = safeJsonParse(localStorage.getItem("cbt_demo_logs"), []);
+  renderAdmin();
+  return toast("Data demo diperbarui.");
+ }
+ const btn = document.getElementById("btnRefreshAdmin");
+ btn.disabled = true;
+ try {
+  const res = await postApi({ action: "get_admin_data", ...adminCreds }, 2);
+  if (!res.ok) return toast(res.message || "Gagal memuat ulang data.");
+  localResults = res.results || [];
+  localLogs = res.logs || [];
+  totalSoalServer = res.total_soal || 0;
+  renderAdmin();
+  toast("Data admin diperbarui.");
+ } catch {
+  toast("Gagal terhubung ke server.");
+ } finally {
+  btn.disabled = false;
+ }
+}
+</script>
+</body>
+</html>
